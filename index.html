@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI智能画布</title>
+  <link rel="stylesheet" href="https://cdn.concisecss.com/concise.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Mobile Top Bar -->
+  <div class="top-bar mobile-only">
+    <button id="menu-toggle" class="menu-button">☰</button>
+    <h1 class="app-title">AI智能画布</h1>
+  </div>
+
+  <!-- Sidebar (PC) / Modal Menu (Mobile) -->
+  <div class="sidebar pc-only" id="sidebar">
+    <div class="sidebar-header">
+      <h2>工具箱</h2>
+    </div>
+    <div class="tools">
+      <div class="tool-group">
+        <h3>画笔工具</h3>
+        <button class="tool-btn active" data-tool="pen">画笔</button>
+        <button class="tool-btn" data-tool="eraser">橡皮擦</button>
+      </div>
+      
+      <div class="tool-group">
+        <h3>颜色</h3>
+        <div class="color-picker">
+          <input type="color" id="pen-color" value="#000000">
+          <label for="pen-color">画笔颜色</label>
+        </div>
+      </div>
+      
+      <div class="tool-group">
+        <h3>尺寸</h3>
+        <div class="size-controls">
+          <label for="pen-size">画笔大小</label>
+          <input type="range" id="pen-size" min="1" max="50" value="5">
+          <span id="pen-size-value">5px</span>
+        </div>
+      </div>
+      
+      <div class="tool-group">
+        <h3>操作</h3>
+        <button id="clear-canvas" class="action-btn">清空画布</button>
+        <button id="export-png" class="action-btn">导出PNG</button>
+        <button id="export-jpeg" class="action-btn">导出JPEG</button>
+        <button id="export-webp" class="action-btn">导出WebP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Modal -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-content">
+      <span class="close-btn" id="close-menu">&times;</span>
+      <div class="mobile-tools">
+        <div class="tool-group">
+          <h3>画笔工具</h3>
+          <button class="tool-btn active" data-tool="pen">画笔</button>
+          <button class="tool-btn" data-tool="eraser">橡皮擦</button>
+        </div>
+        
+        <div class="tool-group">
+          <h3>颜色</h3>
+          <div class="color-picker">
+            <input type="color" id="mobile-pen-color" value="#000000">
+            <label for="mobile-pen-color">画笔颜色</label>
+          </div>
+        </div>
+        
+        <div class="tool-group">
+          <h3>尺寸</h3>
+          <div class="size-controls">
+            <label for="mobile-pen-size">画笔大小</label>
+            <input type="range" id="mobile-pen-size" min="1" max="50" value="5">
+            <span id="mobile-pen-size-value">5px</span>
+          </div>
+        </div>
+        
+        <div class="tool-group">
+          <h3>操作</h3>
+          <button id="mobile-clear-canvas" class="action-btn">清空画布</button>
+          <button id="mobile-export-png" class="action-btn">导出PNG</button>
+          <button id="mobile-export-jpeg" class="action-btn">导出JPEG</button>
+          <button id="mobile-export-webp" class="action-btn">导出WebP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Canvas Area -->
+  <div class="main-content">
+    <canvas id="drawing-canvas"></canvas>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
